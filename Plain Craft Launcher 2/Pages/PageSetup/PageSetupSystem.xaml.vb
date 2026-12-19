@@ -19,6 +19,10 @@ Public Class PageSetupSystem
         IsLoaded = True
 
         AniControlEnabled += 1
+        If Settings.Get(Of Integer)("SystemSystemUpdate") <> 3 AndAlso
+           Not Settings.Get(Of Boolean)("SystemSystemUpdateConfirmed") Then
+            Settings.Set("SystemSystemUpdate", 3)
+        End If
         Reload()
         SliderLoad()
         AniControlEnabled -= 1
@@ -91,12 +95,21 @@ Public Class PageSetupSystem
     End Sub
     Private Sub ComboSystemUpdate_SelectionChanged(sender As Object, e As SelectionChangedEventArgs) Handles ComboSystemUpdate.SelectionChanged
         If AniControlEnabled <> 0 Then Return
-        If ComboSystemUpdate.SelectedIndex <> 3 Then Return
-        If MyMsgBox("若选择此项，即使在启动器将来出现严重问题时，你也无法获取更新并获得修复。" & vbCrLf &
-                    "例如，如果官方修改了登录方式，从而导致现有启动器无法登录，你可能就会因为无法更新而无法开始游戏。" & vbCrLf & vbCrLf &
-                    "一般选择 仅在有重大漏洞更新时显示提示 就可以让你尽量不受打扰了。" & vbCrLf &
-                    "除非你在制作服务器整合包，或时常手动更新启动器，否则极度不推荐选择此项！", "警告", "我知道我在做什么", "取消", IsWarn:=True) = 2 Then
-            If e.RemovedItems.Count > 0 Then ComboSystemUpdate.SelectedItem = e.RemovedItems(0)
+        If ComboSystemUpdate.SelectedIndex = 3 Then
+            Settings.Set("SystemSystemUpdateConfirmed", False)
+            Settings.Set("SystemSystemUpdate", 3)
+            Return
+        End If
+        If MyMsgBox("启用自动更新后，完整版本会自动检查更新；选择自动下载时还会下载更新文件。" & vbCrLf &
+                    "当前开源源码未包含更新执行功能，此设置只会保存偏好。请确认是否仍要启用。", "启用自动更新", "确认启用", "取消", IsWarn:=True) = 2 Then
+            Dim PreviousIndex = If(e.RemovedItems.Count > 0, ComboSystemUpdate.Items.IndexOf(e.RemovedItems(0)), 3)
+            AniControlEnabled += 1
+            ComboSystemUpdate.SelectedIndex = PreviousIndex
+            AniControlEnabled -= 1
+            Settings.Set("SystemSystemUpdate", PreviousIndex)
+        Else
+            Settings.Set("SystemSystemUpdateConfirmed", True)
+            Settings.Set("SystemSystemUpdate", ComboSystemUpdate.SelectedIndex)
         End If
     End Sub
     Private Sub BtnSystemUpdate_Click(sender As Object, e As EventArgs) Handles BtnSystemUpdate.Click

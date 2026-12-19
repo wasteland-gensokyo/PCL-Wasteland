@@ -1,3 +1,13 @@
+# Plain Craft Launcher (PCL) 废土幻想乡修改版
+
+本项目由 wasteland-gensokyo 基于[龙腾猫跃的 PCL](https://github.com/Meloong-Git/PCL) 2.99.0.1 独立修改，属于第三方版本。[赞助原作者](https://meloong.com/afd/a/LTCat) · [许可与使用指南](LICENCE)
+
+本版恢复 Minecraft 下载和整合包导入入口，默认关闭启动器自动更新。选择启用时需确认，开源版本仅保存偏好。微软登录与 CurseForge API 需要自行配置凭据。
+
+请从[本仓库的 Releases](https://github.com/wasteland-gensokyo/PCL-Wasteland/releases) 下载修改版 ZIP，完整解压后运行 Plain Craft Launcher 2.exe。运行环境为 Windows 和 .NET Framework 4.8。仓库中的“最新正式版.zip”和下方原项目链接指向上游版本。
+
+## 上游项目介绍
+
 # Plain Craft Launcher
 
 [![Stars](https://img.shields.io/github/stars/Meloong-Git/PCL?style=flat&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PHBhdGggZD0iTTggLjI1YS43NS43NSAwIDAgMSAuNjczLjQxOGwxLjg4MiAzLjgxNSA0LjIxLjYxMmEuNzUuNzUgMCAwIDEgLjQxNiAxLjI3OWwtMy4wNDYgMi45Ny43MTkgNC4xOTJhLjc1MS43NTEgMCAwIDEtMS4wODguNzkxTDggMTIuMzQ3bC0zLjc2NiAxLjk4YS43NS43NSAwIDAgMS0xLjA4OC0uNzlsLjcyLTQuMTk0TC44MTggNi4zNzRhLjc1Ljc1IDAgMCAxIC40MTYtMS4yOGw0LjIxLS42MTFMNy4zMjcuNjY4QS43NS43NSAwIDAgMSA4IC4yNVoiIGZpbGw9IiNlYWM1NGYiLz48L3N2Zz4=&logoSize=auto&label=Stars&labelColor=444444&color=eac54f)](https://github.com/Meloong-Git/PCL/)
